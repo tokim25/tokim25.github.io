@@ -2912,3 +2912,141 @@ body.is-annotated .design-note::before {
   height: 0;
   overflow: hidden;
 }
+
+/* ==========================================================================
+   The cabinet, made real: persimmon-wood grain, brass corner fittings (장석),
+   brocade bands with a 칠보 (chilbo, interlocking rings) pattern, recessed
+   compartments and real shelf boards. All textures are small inline SVGs;
+   nothing to download.
+   ========================================================================== */
+
+:root {
+  --wood: #4a2e1b;
+  --wood-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.022' numOctaves='5' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.055  0 0 0 0 0.025  0 0 0 -2.1 1.55'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23g)'/%3E%3C/svg%3E");
+  --board: #b8925f;
+  --board-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='40'%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.35' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.30  0 0 0 0 0.16  0 0 0 -0.9 0.62'/%3E%3C/filter%3E%3Crect width='400' height='40' filter='url(%23b)'/%3E%3C/svg%3E");
+  --chilbo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg fill='none' stroke='%23e2c06a' stroke-width='1' opacity='.8'%3E%3Ccircle cx='0' cy='0' r='7'/%3E%3Ccircle cx='14' cy='0' r='7'/%3E%3Ccircle cx='0' cy='14' r='7'/%3E%3Ccircle cx='14' cy='14' r='7'/%3E%3Ccircle cx='7' cy='7' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  --brass-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc94'/%3E%3Cstop offset='.35' stop-color='%23d4ac4f'/%3E%3Cstop offset='.7' stop-color='%23a9822f'/%3E%3Cstop offset='1' stop-color='%237a5a1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(0 32 32)' stroke='%235e4214' stroke-width='1'%3E%3Cpath fill='url(%23br)' d='M3 3 H44 C50 3 53 5 54 9 C55 13 59 13 60 16 C61 20 56 22 52 20 C49 18 46 19 44 20 H20 V44 C19 46 18 49 20 52 C22 56 20 61 16 60 C13 59 13 55 9 54 C5 53 3 50 3 44 Z'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%235e4214' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233a2611' stroke='none'/%3E%3Cpath d='M6 5.5 H43' stroke='%23fff6cf' stroke-opacity='.6' fill='none'/%3E%3Ccircle cx='36' cy='11' r='1.9' fill='%235e4214' stroke='none'/%3E%3Ccircle cx='11' cy='36' r='1.9' fill='%235e4214' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --brass-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc94'/%3E%3Cstop offset='.35' stop-color='%23d4ac4f'/%3E%3Cstop offset='.7' stop-color='%23a9822f'/%3E%3Cstop offset='1' stop-color='%237a5a1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(90 32 32)' stroke='%235e4214' stroke-width='1'%3E%3Cpath fill='url(%23br)' d='M3 3 H44 C50 3 53 5 54 9 C55 13 59 13 60 16 C61 20 56 22 52 20 C49 18 46 19 44 20 H20 V44 C19 46 18 49 20 52 C22 56 20 61 16 60 C13 59 13 55 9 54 C5 53 3 50 3 44 Z'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%235e4214' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233a2611' stroke='none'/%3E%3Cpath d='M6 5.5 H43' stroke='%23fff6cf' stroke-opacity='.6' fill='none'/%3E%3Ccircle cx='36' cy='11' r='1.9' fill='%235e4214' stroke='none'/%3E%3Ccircle cx='11' cy='36' r='1.9' fill='%235e4214' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --brass-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc94'/%3E%3Cstop offset='.35' stop-color='%23d4ac4f'/%3E%3Cstop offset='.7' stop-color='%23a9822f'/%3E%3Cstop offset='1' stop-color='%237a5a1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(180 32 32)' stroke='%235e4214' stroke-width='1'%3E%3Cpath fill='url(%23br)' d='M3 3 H44 C50 3 53 5 54 9 C55 13 59 13 60 16 C61 20 56 22 52 20 C49 18 46 19 44 20 H20 V44 C19 46 18 49 20 52 C22 56 20 61 16 60 C13 59 13 55 9 54 C5 53 3 50 3 44 Z'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%235e4214' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233a2611' stroke='none'/%3E%3Cpath d='M6 5.5 H43' stroke='%23fff6cf' stroke-opacity='.6' fill='none'/%3E%3Ccircle cx='36' cy='11' r='1.9' fill='%235e4214' stroke='none'/%3E%3Ccircle cx='11' cy='36' r='1.9' fill='%235e4214' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --brass-medallion: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc94'/%3E%3Cstop offset='.35' stop-color='%23d4ac4f'/%3E%3Cstop offset='.7' stop-color='%23a9822f'/%3E%3Cstop offset='1' stop-color='%237a5a1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%235e4214' stroke-width='1'%3E%3Cpath fill='url(%23br)' d='M28 4 C33 4 34 10 39 11 C44 12 48 8 51 12 C54 16 48 20 49 25 C50 30 56 31 54 36 C52 41 46 39 42 42 C38 45 39 52 34 53 C29 54 28 48 28 48 C28 48 27 54 22 53 C17 52 18 45 14 42 C10 39 4 41 2 36 C0 31 6 30 7 25 C8 20 2 16 5 12 C8 8 12 12 17 11 C22 10 23 4 28 4 Z'/%3E%3Ccircle cx='28' cy='28' r='9' fill='none' stroke-width='1.6'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%233a2611' stroke='none'/%3E%3Cpath d='M20 9 C24 7 32 7 36 9' fill='none' stroke='%23fff6cf' stroke-opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+  --brass-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='br' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc94'/%3E%3Cstop offset='.35' stop-color='%23d4ac4f'/%3E%3Cstop offset='.7' stop-color='%23a9822f'/%3E%3Cstop offset='1' stop-color='%237a5a1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(270 32 32)' stroke='%235e4214' stroke-width='1'%3E%3Cpath fill='url(%23br)' d='M3 3 H44 C50 3 53 5 54 9 C55 13 59 13 60 16 C61 20 56 22 52 20 C49 18 46 19 44 20 H20 V44 C19 46 18 49 20 52 C22 56 20 61 16 60 C13 59 13 55 9 54 C5 53 3 50 3 44 Z'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%235e4214' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233a2611' stroke='none'/%3E%3Cpath d='M6 5.5 H43' stroke='%23fff6cf' stroke-opacity='.6' fill='none'/%3E%3Ccircle cx='36' cy='11' r='1.9' fill='%235e4214' stroke='none'/%3E%3Ccircle cx='11' cy='36' r='1.9' fill='%235e4214' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Frame: crown and base rails with brass inlay lines, black-persimmon
+   figure throughout, a bevel, a brass medallion on the crown, and cloud-curl
+   brass plates on the four outer corners. */
+.case-grid {
+  /* Cards may shrink below 280px on the narrowest phones, inside the frame. */
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+  padding: 40px 20px 30px;
+  border-radius: 4px;
+  background:
+    var(--brass-medallion) center top 6px / 30px 30px no-repeat,
+    var(--brass-tl) left 1px top 1px / 58px 58px no-repeat,
+    var(--brass-tr) right 1px top 1px / 58px 58px no-repeat,
+    var(--brass-bl) left 1px bottom 1px / 58px 58px no-repeat,
+    var(--brass-br) right 1px bottom 1px / 58px 58px no-repeat,
+    linear-gradient(#e0bd62, #8d6a26) left 0 top 20px / 100% 2px no-repeat,
+    linear-gradient(#e0bd62, #8d6a26) left 0 bottom 14px / 100% 2px no-repeat,
+    var(--wood-grain) 0 0 / 520px 520px repeat,
+    linear-gradient(180deg, #5e3b22, var(--wood) 40%, #3a2314);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 190, 0.2),
+    inset 0 0 0 1px #2a180c,
+    inset 0 0 0 4px rgba(20, 12, 6, 0.25),
+    0 26px 48px -28px rgba(30, 20, 10, 0.65);
+}
+
+/* Compartments sit recessed into the frame. */
+.case-grid .case-card,
+.case-grid .colophon {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 26, 14, 0.55),
+    inset 9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset -9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset 0 18px 18px -16px rgba(30, 18, 8, 0.35);
+}
+
+.case-grid .case-card {
+  padding-top: calc(var(--space-md) + 18px);
+  padding-bottom: calc(var(--space-md) + 34px);
+}
+
+/* Brocade band: the discipline colour, woven with gold 칠보 rings and
+   edged in gold. */
+.case-card__band {
+  height: 18px;
+  background: var(--chilbo) center / 14px 14px repeat-x, var(--band);
+  box-shadow: inset 0 2px 0 #d9b457, inset 0 -2px 0 #b38a33, 0 2px 4px rgba(30, 18, 8, 0.25);
+}
+
+/* The shelf: a paulownia board seen from above in folk reverse perspective
+   (::before) with its front lip (::after). */
+.case-grid .case-card::before,
+.case-grid .colophon::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  height: 22px;
+  background: var(--board-grain) 0 0 / 400px 40px, linear-gradient(180deg, #a07a48, var(--board));
+  clip-path: polygon(0 100%, 100% 100%, 87% 0, 13% 0);
+  transition: clip-path var(--dur-tick) var(--ease-out);
+}
+
+.case-grid .case-card::after,
+.case-grid .colophon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  background: var(--wood-grain) 0 0 / 600px 160px, linear-gradient(180deg, #7a5230, #5a3a22);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 190, 0.35);
+}
+
+.case-grid .case-card:active::before {
+  clip-path: polygon(0 100%, 100% 100%, 92% 0, 8% 0);
+}
+
+.case-grid .case-card:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(44, 26, 14, 0.55),
+    inset 9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset -9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset 0 18px 18px -16px rgba(30, 18, 8, 0.35),
+    inset 0 -3px 0 var(--band);
+}
+
+/* The colophon gets the seal's cinnabar brocade. */
+.case-grid .colophon {
+  padding-top: calc(var(--space-md) + 18px);
+  padding-bottom: calc(var(--space-md) + 34px);
+  background:
+    var(--chilbo) center top 2px / 14px 14px repeat-x,
+    linear-gradient(#d9b457, #d9b457) top / 100% 2px no-repeat,
+    linear-gradient(var(--color-cinnabar), var(--color-cinnabar)) top / 100% 18px no-repeat,
+    var(--color-bg-alt);
+}
+
+@media (max-width: 640px) {
+  .case-grid {
+    gap: 10px;
+    padding: 34px 12px 24px;
+    background-size: 26px 26px, 42px 42px, 42px 42px, 42px 42px, 42px 42px, 100% 2px, 100% 2px, 520px 520px, auto;
+    background-position: center top 4px, left 0 top 0, right 0 top 0, left 0 bottom 0, right 0 bottom 0, left 0 top 16px, left 0 bottom 10px, 0 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-grid .case-card::before {
+    transition: none;
+  }
+}
