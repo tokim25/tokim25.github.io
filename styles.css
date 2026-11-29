@@ -2699,24 +2699,6 @@ body.is-annotated .design-note::before {
   background: var(--band);
 }
 
-/* The shelf floor, drawn in folk-painting reverse perspective: wider toward
-   the viewer. It flares a little further when pressed. */
-.case-grid .case-card::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 24px;
-  background: #dccdae;
-  clip-path: polygon(0 100%, 100% 100%, 86% 0, 14% 0);
-  transition: clip-path var(--dur-tick) var(--ease-out);
-}
-
-.case-grid .case-card:active::before {
-  clip-path: polygon(0 100%, 100% 100%, 91% 0, 9% 0);
-}
-
 .case-grid .case-card:hover {
   box-shadow: inset 0 0 0 1px var(--band);
 }
@@ -2974,7 +2956,7 @@ body.is-annotated .design-note::before {
 
 .case-grid .case-card {
   padding-top: calc(var(--space-md) + 18px);
-  padding-bottom: calc(var(--space-md) + 34px);
+  padding-bottom: calc(var(--space-md) + 26px);
 }
 
 /* Brocade band: the discipline colour, woven with gold 칠보 rings and
@@ -2985,8 +2967,9 @@ body.is-annotated .design-note::before {
   box-shadow: inset 0 2px 0 #d9b457, inset 0 -2px 0 #b38a33, 0 2px 4px rgba(30, 18, 8, 0.25);
 }
 
-/* The shelf: a paulownia board seen from above in folk reverse perspective
-   (::before) with its front lip (::after). */
+/* The shelf, seen straight on at eye level: a thin lit strip of the
+   paulownia board's top running the full width (::before), a soft contact
+   shadow where it meets the back wall, and the wooden front lip (::after). */
 .case-grid .case-card::before,
 .case-grid .colophon::before {
   content: "";
@@ -2994,10 +2977,9 @@ body.is-annotated .design-note::before {
   right: 0;
   bottom: 10px;
   left: 0;
-  height: 22px;
-  background: var(--board-grain) 0 0 / 400px 40px, linear-gradient(180deg, #a07a48, var(--board));
-  clip-path: polygon(0 100%, 100% 100%, 87% 0, 13% 0);
-  transition: clip-path var(--dur-tick) var(--ease-out);
+  height: 9px;
+  background: var(--board-grain) 0 0 / 400px 40px, linear-gradient(180deg, #9c7646, #c7a06a);
+  box-shadow: 0 -14px 16px -6px rgba(30, 18, 8, 0.22), inset 0 1px 0 rgba(40, 24, 10, 0.35);
 }
 
 .case-grid .case-card::after,
@@ -3009,11 +2991,7 @@ body.is-annotated .design-note::before {
   left: 0;
   height: 10px;
   background: var(--wood-grain) 0 0 / 600px 160px, linear-gradient(180deg, #7a5230, #5a3a22);
-  box-shadow: inset 0 1px 0 rgba(255, 228, 190, 0.35);
-}
-
-.case-grid .case-card:active::before {
-  clip-path: polygon(0 100%, 100% 100%, 92% 0, 8% 0);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 190, 0.45), 0 -1px 0 rgba(40, 24, 10, 0.25);
 }
 
 .case-grid .case-card:hover {
@@ -3028,7 +3006,7 @@ body.is-annotated .design-note::before {
 /* The colophon gets the seal's cinnabar brocade. */
 .case-grid .colophon {
   padding-top: calc(var(--space-md) + 18px);
-  padding-bottom: calc(var(--space-md) + 34px);
+  padding-bottom: calc(var(--space-md) + 26px);
   background:
     var(--chilbo) center top 2px / 14px 14px repeat-x,
     linear-gradient(#d9b457, #d9b457) top / 100% 2px no-repeat,
@@ -3045,8 +3023,3 @@ body.is-annotated .design-note::before {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .case-grid .case-card::before {
-    transition: none;
-  }
-}
