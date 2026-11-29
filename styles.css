@@ -2780,8 +2780,13 @@ body.is-annotated .design-note::before {
   text-align: center;
 }
 
-.colophon__seals li:nth-child(odd) .seal { transform: rotate(-3deg); }
-.colophon__seals li:nth-child(even) .seal { transform: rotate(2deg); }
+/* Each seal pressed by hand: its own tilt. */
+.colophon__seals li:nth-child(1) .seal { transform: rotate(-4deg); }
+.colophon__seals li:nth-child(2) .seal { transform: rotate(3deg); }
+.colophon__seals li:nth-child(3) .seal { transform: rotate(-1.5deg); }
+.colophon__seals li:nth-child(4) .seal { transform: rotate(5deg); }
+.colophon__seals li:nth-child(5) .seal { transform: rotate(-3deg); }
+.colophon__seals li:nth-child(6) .seal { transform: rotate(2deg); }
 
 .seal--small {
   width: 30px;
@@ -2858,4 +2863,52 @@ body.is-annotated .design-note::before {
   .case-grid .case-card::before {
     transition: none;
   }
+}
+
+/* ---- Drawn seals: carved shapes pressed by hand (wobbly edges, ink grain;
+   see the seal-press filters in index.html). The square chip styling above
+   only remains as a fallback for a text seal. ---- */
+
+.seal:has(.seal-mark) {
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+}
+
+.seal-mark {
+  display: block;
+  width: auto;
+  height: 40px;
+  overflow: visible;
+}
+
+.seal-mark--tall { height: 52px; }
+.seal-mark--oval { height: 46px; }
+.seal--hero .seal-mark { height: 46px; }
+
+.colophon__seals .seal--small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+}
+
+.colophon__word {
+  color: var(--color-ink-soft);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+.colophon__word [lang="ko"] {
+  color: var(--color-ink);
+  font-family: var(--font-hangul);
+  font-weight: 600;
+}
+
+.seal-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
