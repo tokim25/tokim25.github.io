@@ -397,7 +397,8 @@
         badge = document.createElement("span");
         badge.className = "case-card__fit";
         badge.textContent = "Fits: " + LABELS[path];
-        card.insertBefore(badge, card.firstChild);
+        var front = card.querySelector(".case-card__front") || card;
+        front.insertBefore(badge, front.firstChild);
         if (canAnimate) {
           badge.animate(
             [{ transform: "scale(0.6)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
@@ -1333,4 +1334,46 @@
     { threshold: 0.6 }
   );
   io.observe(entries[entries.length - 1]);
+})();
+
+// Compartments reveal the work: on hover or keyboard focus the paper front
+// drops to a tab (logo, label and title) and a mounted print of the work
+// rises behind it. --tab is measured per card, since titles wrap differently.
+// Phones have no hover, so each compartment peeks open once as it scrolls
+// into view; a tap still opens the case study.
+(function () {
+  var grid = document.querySelector(".case-grid");
+  if (!grid || !grid.querySelector(".case-card__art")) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".case-card"));
+
+  function measure(card) {
+    var front = card.querySelector(".case-card__front");
+    var desc = card.querySelector(".case-card__desc");
+    if (!front || !desc) return;
+    card.style.setProperty("--tab", Math.round(desc.offsetTop - 6) + "px");
+  }
+  function measureAll() { cards.forEach(measure); }
+
+  cards.forEach(function (card) {
+    card.addEventListener("pointerenter", function () { measure(card); });
+    card.addEventListener("focusin", function () { measure(card); });
+  });
+  window.addEventListener("resize", measureAll);
+  measureAll();
+  grid.classList.add("has-prints");
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduce.matches || !window.matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (!it.isIntersecting) return;
+      io.unobserve(it.target);
+      var card = it.target;
+      setTimeout(function () {
+        card.classList.add("is-peek");
+        setTimeout(function () { card.classList.remove("is-peek"); }, 900);
+      }, 250);
+    });
+  }, { threshold: 0.6 });
+  cards.forEach(function (card) { io.observe(card); });
 })();

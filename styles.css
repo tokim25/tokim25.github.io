@@ -3023,3 +3023,163 @@ body.is-annotated .design-note::before {
   }
 }
 
+
+/* ---- Compartments reveal the work: a mounted print behind each paper front ----
+   The paper front drops until only its logo, label and title show, like a tab
+   on the shelf, and a print of the work rises behind it: a screenshot on a
+   hanji mat in a cast-brass frame with corner plates. Script sets --tab and
+   adds .has-prints; without it the compartments stay plain paper. */
+:root {
+  --hanji: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .14' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+.case-grid .case-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0 19px;
+  background: radial-gradient(120% 90% at 50% 30%, #3a2416, #22140b);
+}
+
+.case-card__band,
+.case-grid .case-card::before,
+.case-grid .case-card::after {
+  z-index: 3;
+}
+
+.case-card__front {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: var(--space-md) var(--space-md) calc(var(--space-md) + 7px);
+  background: var(--color-bg-alt);
+  box-shadow:
+    inset 9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset -9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset 0 18px 18px -16px rgba(30, 18, 8, 0.35);
+}
+
+.case-card__art {
+  display: none;
+}
+
+.case-grid.has-prints .case-card {
+  min-height: 420px;
+}
+
+.case-grid.has-prints .case-card__front {
+  box-shadow:
+    0 -10px 18px -8px rgba(30, 18, 8, 0.35),
+    inset 9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset -9px 0 14px -12px rgba(30, 18, 8, 0.45),
+    inset 0 18px 18px -16px rgba(30, 18, 8, 0.35);
+  transition: transform 560ms var(--ease-move);
+}
+
+.case-grid.has-prints .case-card__desc {
+  transition: opacity 300ms var(--ease-out);
+}
+
+.case-grid.has-prints .case-card__art {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  bottom: calc(19px + var(--tab, 96px));
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 22px 14px;
+  container-type: size;
+}
+
+.case-grid.has-prints .case-card:hover .case-card__front,
+.case-grid.has-prints .case-card:focus-visible .case-card__front {
+  transform: translateY(calc(100% - var(--tab, 96px)));
+}
+
+.case-grid.has-prints .case-card:hover .case-card__desc,
+.case-grid.has-prints .case-card:focus-visible .case-card__desc {
+  opacity: 0;
+}
+
+.case-grid.has-prints .case-card.is-peek .case-card__front {
+  transform: translateY(24%);
+}
+
+/* The print: cast-brass frame, corner plates, a deep hanji mat with a
+   bevelled cut around the work. Sized to fit both the width and the height
+   the paper leaves open. */
+.print {
+  position: relative;
+  display: block;
+  width: min(100%, 300px, calc((100cqh - 48px) * 4 / 3 + 48px));
+  padding: 6px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #f8e3a0 0%, #d9b356 18%, #9a7128 42%, #e6c46a 60%, #b78b33 80%, #f3d98b 100%);
+  box-shadow:
+    inset 0 0 0 1px #6e4f18,
+    inset 0 1px 0 1px rgba(255, 244, 205, 0.55),
+    0 0 0 1px #3c2810,
+    0 22px 30px -12px rgba(0, 0, 0, 0.8),
+    0 5px 10px rgba(0, 0, 0, 0.45);
+  opacity: 0.6;
+  transform: translateY(26px) scale(0.94);
+  transition: transform 640ms var(--ease-out), opacity 400ms var(--ease-out);
+}
+
+.print::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    var(--brass-tl) left top / 30px 30px no-repeat,
+    var(--brass-tr) right top / 30px 30px no-repeat,
+    var(--brass-bl) left bottom / 30px 30px no-repeat,
+    var(--brass-br) right bottom / 30px 30px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.print__mat {
+  display: block;
+  padding: 18px;
+  background: var(--hanji) 0 0 / 180px 180px, #f3ead6;
+  box-shadow: inset 0 0 0 1px rgba(80, 56, 20, 0.35), inset 0 2px 6px rgba(60, 40, 15, 0.28);
+}
+
+.print__mat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px #fbf6ea, 0 0 0 3px #d9cba9, 0 0 0 4px rgba(90, 64, 28, 0.55), 1px 2px 3px 4px rgba(60, 40, 15, 0.25);
+}
+
+/* No screenshot yet: the print holds one of the six seals, pressed on hanji. */
+.print__mat--seal {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+}
+
+.print__mat--seal .seal-mark {
+  width: 36%;
+  height: auto;
+  overflow: visible;
+  transform: rotate(-3deg);
+}
+
+.case-grid.has-prints .case-card:hover .print,
+.case-grid.has-prints .case-card:focus-visible .print {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-grid.has-prints .case-card__front,
+  .case-grid.has-prints .case-card__desc,
+  .print {
+    transition: none;
+  }
+}
