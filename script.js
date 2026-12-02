@@ -1377,3 +1377,135 @@
   }, { threshold: 0.6 });
   cards.forEach(function (card) { io.observe(card); });
 })();
+
+// YouTube, play to load: the poster links to YouTube; with script, a press
+// swaps it for the privacy-enhanced player, already playing. Posters use
+// YouTube's largest thumbnail and fall back to the standard one when a
+// video has none (YouTube answers with a 120px placeholder).
+(function () {
+  var players = document.querySelectorAll(".yt[data-yt]");
+  if (players.length === 0) return;
+
+  function checkPoster(img) {
+    if (img.naturalWidth > 0 && img.naturalWidth <= 120 && img.src.indexOf("maxresdefault") !== -1) {
+      img.src = img.src.replace("maxresdefault", "hqdefault");
+    }
+  }
+  Array.prototype.forEach.call(players, function (yt) {
+    var img = yt.querySelector("img");
+    if (img) {
+      if (img.complete) checkPoster(img);
+      img.addEventListener("load", function () { checkPoster(img); });
+      img.addEventListener("error", function () { img.src = img.src.replace("maxresdefault", "hqdefault"); }, { once: true });
+    }
+    yt.addEventListener("click", function (e) {
+      var poster = e.target.closest(".yt__poster");
+      if (!poster || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (yt.closest(".reel__item:not(.is-active)")) return; // the reel moves it into the window instead
+      e.preventDefault();
+      window.ytPlay(yt);
+    });
+  });
+
+  window.ytPlay = function (yt) {
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + yt.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    iframe.title = yt.dataset.title || "Video";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    yt.dataset.poster = yt.innerHTML;
+    yt.innerHTML = "";
+    yt.appendChild(iframe);
+    iframe.focus();
+  };
+  window.ytStop = function (yt) {
+    if (yt.dataset.poster === undefined) return;
+    yt.innerHTML = yt.dataset.poster;
+    delete yt.dataset.poster;
+  };
+})();
+
+// Reel: a video series moves through one fixed brass window. Neighbours wait
+// as slips either side; moving on stops whatever was playing.
+(function () {
+  var reel = document.querySelector(".reel");
+  if (!reel) return;
+  var view = reel.querySelector(".reel__viewport");
+  var track = reel.querySelector(".reel__track");
+  var items = Array.prototype.slice.call(track.children);
+  var cap = reel.querySelector(".reel__caption");
+  var prev = reel.querySelector('[data-dir="-1"]');
+  var next = reel.querySelector('[data-dir="1"]');
+  var at = 0;
+
+  function num(v) { return parseFloat(getComputedStyle(reel).getPropertyValue(v)); }
+  function layout() {
+    var w = view.clientWidth, thumb = num("--thumb"), gap = num("--gap");
+    var sides = w > 640 ? 2 : 1;
+    var active = Math.max(200, Math.min(640, w - 2 * sides * (thumb + gap) - 24));
+    reel.style.setProperty("--active", active + "px");
+    var x = at * (thumb + gap) + active / 2;
+    track.style.transform = "translateX(" + Math.round(w / 2 - x) + "px)";
+  }
+  function go(i, focus) {
+    i = Math.max(0, Math.min(items.length - 1, i));
+    if (i !== at) {
+      var playing = items[at].querySelector(".yt");
+      if (playing) window.ytStop && window.ytStop(playing);
+    }
+    at = i;
+    items.forEach(function (li, k) {
+      var on = k === at;
+      li.classList.toggle("is-active", on);
+      li.setAttribute("aria-hidden", on ? "false" : "true");
+      var link = li.querySelector(".yt__poster");
+      if (link) link.tabIndex = on ? 0 : -1;
+    });
+    var title = items[at].querySelector(".reel__title").textContent;
+    cap.innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = title;
+    cap.appendChild(b);
+    cap.appendChild(document.createTextNode((at + 1) + " of " + items.length));
+    prev.disabled = at === 0;
+    next.disabled = at === items.length - 1;
+    layout();
+    if (focus) { var l = items[at].querySelector(".yt__poster"); if (l) l.focus({ preventScroll: true }); }
+  }
+
+  reel.classList.add("is-ready");
+  // Links and images would otherwise start a native drag and swallow the swipe.
+  Array.prototype.forEach.call(reel.querySelectorAll("a, img"), function (el) { el.draggable = false; });
+  items.forEach(function (li, k) {
+    li.addEventListener("click", function (e) {
+      if (k === at) return;
+      e.preventDefault();
+      go(k);
+    });
+  });
+  prev.addEventListener("click", function () { go(at - 1); });
+  next.addEventListener("click", function () { go(at + 1); });
+  reel.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "IFRAME") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1, true); }
+  });
+  var sx = null;
+  view.addEventListener("pointerdown", function (e) { sx = e.clientX; swiped = false; });
+  view.addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(at + (dx < 0 ? 1 : -1)); }
+  });
+  // A swipe that ends on a poster is not also a press on it.
+  var swiped = false;
+  reel.addEventListener("click", function (e) {
+    if (!swiped) return;
+    swiped = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+  window.addEventListener("resize", layout);
+  go(0);
+})();
