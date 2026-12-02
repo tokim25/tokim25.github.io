@@ -1339,8 +1339,9 @@
 // Compartments reveal the work: on hover or keyboard focus the paper front
 // drops to a tab (logo, label and title) and a mounted print of the work
 // rises behind it. --tab is measured per card, since titles wrap differently.
-// Phones have no hover, so each compartment peeks open once as it scrolls
-// into view; a tap still opens the case study.
+// Phones have no hover: each compartment peeks open once as it scrolls into
+// view, the first tap opens it, and a tap on an open one goes to the case
+// study (its tab says "View case study" while it is open).
 (function () {
   var grid = document.querySelector(".case-grid");
   if (!grid || !grid.querySelector(".case-card__art")) return;
@@ -1361,6 +1362,27 @@
   window.addEventListener("resize", measureAll);
   measureAll();
   grid.classList.add("has-prints");
+
+  // Touch: the first tap opens the compartment instead of following the link.
+  cards.forEach(function (card) {
+    var front = card.querySelector(".case-card__front");
+    if (front) {
+      var cue = document.createElement("span");
+      cue.className = "case-card__cue";
+      cue.setAttribute("aria-hidden", "true");
+      cue.textContent = "View case study \u2192";
+      front.insertBefore(cue, card.querySelector(".case-card__desc"));
+    }
+    var touched = false;
+    card.addEventListener("pointerdown", function (e) { touched = e.pointerType === "touch"; });
+    card.addEventListener("click", function (e) {
+      if (!touched || card.classList.contains("is-open")) return;
+      e.preventDefault();
+      cards.forEach(function (c) { if (c !== card) c.classList.remove("is-open"); });
+      card.classList.add("is-open");
+      measure(card);
+    });
+  });
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduce.matches || !window.matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;

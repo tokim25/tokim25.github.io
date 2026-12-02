@@ -3093,12 +3093,14 @@ body.is-annotated .design-note::before {
 }
 
 .case-grid.has-prints .case-card:hover .case-card__front,
-.case-grid.has-prints .case-card:focus-visible .case-card__front {
+.case-grid.has-prints .case-card:focus-visible .case-card__front,
+.case-grid.has-prints .case-card.is-open .case-card__front {
   transform: translateY(calc(100% - var(--tab, 96px)));
 }
 
 .case-grid.has-prints .case-card:hover .case-card__desc,
-.case-grid.has-prints .case-card:focus-visible .case-card__desc {
+.case-grid.has-prints .case-card:focus-visible .case-card__desc,
+.case-grid.has-prints .case-card.is-open .case-card__desc {
   opacity: 0;
 }
 
@@ -3170,7 +3172,8 @@ body.is-annotated .design-note::before {
 }
 
 .case-grid.has-prints .case-card:hover .print,
-.case-grid.has-prints .case-card:focus-visible .print {
+.case-grid.has-prints .case-card:focus-visible .print,
+.case-grid.has-prints .case-card.is-open .print {
   opacity: 1;
   transform: none;
   transition-delay: 120ms;
@@ -3414,4 +3417,24 @@ body.is-annotated .design-note::before {
   .reel.is-ready .reel__item {
     transition: none;
   }
+}
+
+/* Touch: the first tap opens the compartment, the second opens the case
+   study. The tab says so while it is open. */
+.case-card__cue {
+  display: none;
+  margin: calc(4px - var(--space-sm)) 0 var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.case-grid.has-prints .case-card.is-open .case-card__cue {
+  display: block;
+  animation: cue-in 300ms var(--ease-out) 300ms backwards;
+}
+
+@keyframes cue-in {
+  from { opacity: 0; }
 }
