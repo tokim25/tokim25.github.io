@@ -3183,3 +3183,235 @@ body.is-annotated .design-note::before {
     transition: none;
   }
 }
+
+/* ---- YouTube, play to load ----
+   A poster and a play button until someone presses play; only then does the
+   YouTube player (privacy-enhanced, youtube-nocookie.com) load. Without
+   script the poster is a plain link to the video on YouTube. */
+.yt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #12151a;
+}
+
+.yt__poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: pointer;
+}
+
+.yt__poster img,
+.yt iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.yt__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--color-cinnabar);
+  box-shadow: inset 0 0 0 3px #d9b457, 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-tick) var(--ease-out);
+}
+
+.yt__play::before {
+  content: "";
+  margin-left: 5px;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #f7f1e4;
+}
+
+.yt__poster:hover .yt__play,
+.yt__poster:focus-visible .yt__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.device--macbook .device__screen--16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.device__screen > .yt {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Reel: a video series, one at a time in a fixed brass window ----
+   The playing video sits in the centre window; its neighbours wait as
+   narrow slips either side. Arrows, swipe, a tap on a slip, or the arrow
+   keys move the series through the window. */
+.reel {
+  --thumb: 72px;
+  --gap: 10px;
+  --active: 640px;
+  position: relative;
+  margin-top: var(--space-md);
+}
+
+.reel__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.reel__title {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+}
+
+.reel.is-ready .reel__viewport {
+  position: relative;
+  height: calc(var(--active) * 9 / 16 + 40px);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.reel.is-ready .reel__track {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: calc(var(--active) * 9 / 16);
+  transition: transform var(--dur-story) var(--ease-move);
+}
+
+.reel.is-ready .reel__item {
+  flex: 0 0 auto;
+  width: var(--thumb);
+  height: 62%;
+  opacity: 0.6;
+  transition: width var(--dur-story) var(--ease-move), height var(--dur-story) var(--ease-move), opacity var(--dur-story) var(--ease-out);
+}
+
+.reel.is-ready .reel__item.is-active {
+  width: var(--active);
+  height: 100%;
+  opacity: 1;
+}
+
+.reel.is-ready .reel__item .yt {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 2px;
+}
+
+.reel.is-ready .reel__item:not(.is-active) .yt__play {
+  opacity: 0;
+}
+
+.reel.is-ready .reel__title {
+  display: none;
+}
+
+/* The window: the same cast brass and corner plates as the cabinet prints. */
+.reel__window {
+  display: none;
+}
+
+.reel.is-ready .reel__window {
+  display: block;
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: calc(var(--active) + 12px);
+  height: calc(var(--active) * 9 / 16 + 12px);
+  transform: translateX(-50%);
+  border: 6px solid #b78b33;
+  border-image: linear-gradient(135deg, #f8e3a0 0%, #d9b356 18%, #9a7128 42%, #e6c46a 60%, #b78b33 80%, #f3d98b 100%) 1;
+  box-shadow: 0 0 0 1px #3c2810, 0 22px 30px -16px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.reel.is-ready .reel__window::after {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  background:
+    var(--brass-tl) left top / 30px 30px no-repeat,
+    var(--brass-tr) right top / 30px 30px no-repeat,
+    var(--brass-bl) left bottom / 30px 30px no-repeat,
+    var(--brass-br) right bottom / 30px 30px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+.reel__bar {
+  display: none;
+}
+
+.reel.is-ready .reel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.reel__nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg-alt);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.reel__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.reel__caption {
+  min-width: 16ch;
+  text-align: center;
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+}
+
+.reel__caption b {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.reel__more {
+  margin-top: var(--space-sm);
+  text-align: center;
+  font-size: var(--size-small);
+}
+
+@media (max-width: 640px) {
+  .reel {
+    --thumb: 28px;
+    --gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel.is-ready .reel__track,
+  .reel.is-ready .reel__item {
+    transition: none;
+  }
+}
